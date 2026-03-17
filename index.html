@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avidan's Super Spider Card Game</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #6d28d9;
+      --primary-strong: #5b21b6;
+      --shadow: 0 16px 40px rgba(17, 24, 39, 0.12);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top right, #e9d5ff 0, #f6f8fb 45%);
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .banner {
+      background: linear-gradient(120deg, #7c3aed, #9333ea 55%, #c084fc);
+      color: #fff;
+      text-align: center;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 36px 20px;
+      margin-bottom: 28px;
+    }
+
+    .banner h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3.8vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+
+    .carousel {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .carousel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .carousel-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .control-btn {
+      border: none;
+      background: #ede9fe;
+      color: #5b21b6;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .control-btn:hover {
+      background: #ddd6fe;
+    }
+
+    .track-wrap {
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .track {
+      display: flex;
+      transition: transform 320ms ease;
+      gap: 14px;
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: calc((100% - 42px) / 4);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: inset 0 0 0 1px #e5e7eb;
+    }
+
+    .slide img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      background: #fff;
+    }
+
+    .bottom-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .how-to-play {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+
+    .how-to-play h4 {
+      margin: 16px 0 6px;
+      color: #374151;
+      font-size: 1rem;
+    }
+
+    .how-to-play p {
+      margin: 0 0 10px;
+    }
+
+    .how-to-play ul,
+    .how-to-play ol {
+      margin: 0 0 10px 20px;
+      padding: 0;
+    }
+
+    .how-to-play li {
+      margin: 0 0 6px;
+    }
+
+    .download-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 14px;
+      min-height: auto;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      font-weight: 700;
+      transition: background 180ms ease;
+    }
+
+    .download-btn:hover {
+      background: var(--primary-strong);
+    }
+
+    @media (max-width: 900px) {
+      .slide {
+        min-width: calc((100% - 14px) / 2);
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="banner">
+      <h1>Welcome to Avidan's Super Spider Card Game</h1>
+    </section>
+
+    <section class="carousel" aria-label="Spider cards carousel">
+      <div class="carousel-head">
+        <h2>Spider Cards</h2>
+        <div class="controls">
+          <button class="control-btn" id="prevBtn" aria-label="Previous cards">&#8249;</button>
+          <button class="control-btn" id="nextBtn" aria-label="Next cards">&#8250;</button>
+        </div>
+      </div>
+
+      <div class="track-wrap">
+        <div class="track" id="track"></div>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <aside class="panel download-box">
+        <h3>Download Cards</h3>
+        <a class="download-btn" href="./cards.zip" download>Download Full Card Pack</a>
+        <p>The full set of spider card images in one file. Download the cards, print, play, learn and have fun.</p>
+      </aside>
+
+      <article class="panel">
+        <h3>How to Play</h3>
+        <div class="how-to-play" id="howToPlayText">
+          <p><strong>Ages:</strong> 7+</p>
+          <p><strong>Players:</strong> 2 or more</p>
+
+          <h4>Goal</h4>
+          <p>Win all the spider cards, or have the most cards at the end.</p>
+
+          <h4>Set up</h4>
+          <ul>
+            <li>Shuffle all the cards well.</li>
+            <li>Deal all the cards equally to each player.</li>
+            <li>Players keep their cards in a face-down pile.</li>
+            <li>Nobody looks at all their cards.</li>
+          </ul>
+
+          <h4>How to play</h4>
+          <ol>
+            <li>The player on the dealer's left goes first.</li>
+            <li>Take the top card from your pile.</li>
+            <li>Read out one spider power from your card.</li>
+            <li>For example: Speed, Venom, Jump, Web Skill, or another power on the card.</li>
+            <li>The other players also turn over their top card.</li>
+            <li>Everyone compares that same power.</li>
+            <li>The player with the highest number wins the round.</li>
+            <li>The winner collects all the cards and places them at the bottom of their pile.</li>
+            <li>The winner starts the next round and chooses the next power.</li>
+          </ol>
+
+          <h4>If there is a tie</h4>
+          <ul>
+            <li>If two or more cards have the same highest number:</li>
+            <li>Those players put one new card down.</li>
+            <li>Compare the same power again.</li>
+            <li>The highest card wins all the cards.</li>
+          </ul>
+
+          <h4>How to win</h4>
+          <p>
+            Keep playing until one player has all the cards, or stop after a set time and
+            the player with the most cards wins.
+          </p>
+
+          <h4>Easy rule for younger kids</h4>
+          <p>
+            If a card has a fun fact or special picture, just enjoy it - it does not
+            change the score.
+          </p>
+
+          <h4>Game tip</h4>
+          <p>Choose the power you think your spider is best at!</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const cardFiles = [
+      "bird-dung-crab-spider.png",
+      "bolas-spider.png",
+      "brown-recluse-spider.png",
+      "garden-spider.png",
+      "giant-huntsman-spider.png",
+      "golden-silk-orb-weaver-spider.png",
+      "goliath-bird-eating-spider.png",
+      "huntsman-spider.png",
+      "joro-spider.png",
+      "jumping-spider.png",
+      "ogre-faced-spider.png",
+      "orb-weaver-spider.png",
+      "peacock-spider.png",
+      "pelican-spider.png",
+      "pirate-spider.png",
+      "redback-spider.png",
+      "spitting-spider.png",
+      "sydney-funnel-web-spider.png",
+      "tarantula.png",
+      "trap-door-spider.png",
+      "wandering-spider.png",
+      "water-spider.png",
+      "wolf-spider.png",
+      "zebra-jumping-spider.png",
+    ];
+
+    const track = document.getElementById("track");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const cardsPerPage = () => (window.innerWidth <= 900 ? 2 : 4);
+    let index = 0;
+
+    cardFiles.forEach((file) => {
+      const card = document.createElement("article");
+      card.className = "slide";
+
+      const img = document.createElement("img");
+      img.src = `./cards/${file}`;
+      img.alt = file.replaceAll("-", " ").replace(".png", "");
+
+      card.append(img);
+      track.appendChild(card);
+    });
+
+    function updateCarousel() {
+      const slide = track.querySelector(".slide");
+      if (!slide) return;
+
+      const style = getComputedStyle(track);
+      const gap = parseFloat(style.gap || "0");
+      const cardWidth = slide.getBoundingClientRect().width + gap;
+      const maxIndex = Math.max(0, cardFiles.length - cardsPerPage());
+
+      if (index > maxIndex) index = maxIndex;
+      if (index < 0) index = 0;
+
+      track.style.transform = `translateX(${-index * cardWidth}px)`;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      index -= cardsPerPage();
+      updateCarousel();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      index += cardsPerPage();
+      updateCarousel();
+    });
+
+    window.addEventListener("resize", updateCarousel);
+    updateCarousel();
+  </script>
+</body>
+</html>
